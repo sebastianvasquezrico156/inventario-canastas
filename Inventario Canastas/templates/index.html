@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario de Canastillas</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+        th { background: #f0f0f0; }
+        form { margin-top: 20px; }
+        input { margin: 5px; }
+    </style>
+</head>
+<body>
+
+<h2>📦 Inventario de Canastillas</h2>
+
+<!-- FORMULARIO INGRESO -->
+<h3>➕ Ingreso de Canastillas</h3>
+<form method="POST" action="/ingreso">
+    <input name="color" placeholder="Color" required>
+    <input name="tamano" placeholder="Tamaño" required>
+    <input name="proveedor" placeholder="Proveedor" required>
+    <input name="cantidad" type="number" placeholder="Cantidad" required>
+    <button type="submit">Registrar</button>
+</form>
+
+<!-- TABLA INVENTARIO -->
+<table>
+<tr>
+    <th>ID</th>
+    <th>Color</th>
+    <th>Tamaño</th>
+    <th>Proveedor</th>
+    <th>Total</th>
+    <th>Disponible</th>
+    <th>Despacho</th>
+</tr>
+
+{% for c in inventario %}
+<tr>
+    <td>{{ c[0] }}</td>
+    <td>{{ c[1] }}</td>
+    <td>{{ c[2] }}</td>
+    <td>{{ c[3] }}</td>
+    <td>{{ c[4] }}</td>
+    <td>{{ c[5] }}</td>
+    <td>
+        <form method="POST" action="/despacho/{{ c[0] }}">
+            <input name="cantidad" type="number" min="1" required>
+            <button>Despachar</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>
